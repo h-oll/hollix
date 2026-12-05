@@ -8,9 +8,11 @@
   #:use-module (gnu packages elf)
   #:use-module ((guix licenses) #:prefix license:)
   #:use-module ((hollix packages claude-code)
-                #:select (claudecode claudecode-2.1.327 claudecode-2.1.330))
+                #:select (claudecode claudecode-2.1.327 claudecode-2.1.330
+                          claudecode-2.1.332))
   #:export (claude-code-acp claudecode-acp claudecode-acp-0.108.0
-            claudecode-acp-0.109.0 claudecode-acp-0.113.0))
+            claudecode-acp-0.109.0 claudecode-acp-0.113.0
+            claudecode-acp-0.115.0))
 
 ;; The official standalone release contains both the ACP server and a bundled
 ;; Claude CLI.  Install only the server and select this channel's CLI through
@@ -72,11 +74,17 @@ to Hollix's Claude Code package.  Automatic updates are disabled.")
 
 (define-public claudecode-acp
   (make-claudecode-acp
-   "0.113.0"
-   "00mgvmvijkbrpfaxpc41l9i84647z2bax1zi41fznvggrb29ada9"
+   "0.115.0"
+   "10ba0w4vh2m2azcfi9ammm493lwgnq6dmhr9nhynpxvd8s7ahj0m"
    claudecode))
 
-(define-public claudecode-acp-0.113.0 claudecode-acp)
+(define-public claudecode-acp-0.115.0 claudecode-acp)
+
+(define-public claudecode-acp-0.113.0
+  (make-claudecode-acp
+   "0.113.0"
+   "00mgvmvijkbrpfaxpc41l9i84647z2bax1zi41fznvggrb29ada9"
+   claudecode-2.1.332))
 
 (define-public claudecode-acp-0.109.0
   (make-claudecode-acp

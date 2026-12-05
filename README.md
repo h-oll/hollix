@@ -80,8 +80,8 @@ select.
 
 - **Upstream:** [OpenAI Codex](https://github.com/openai/codex), a coding agent
   with terminal and editor workflows.
-- **Packaged versions:** `codex` defaults to 0.172.0; `codex@0.171.0`,
-  `codex@0.170.0`,
+- **Packaged versions:** `codex` defaults to 0.174.0; `codex@0.174.0`,
+  `codex@0.172.0`, `codex@0.171.0`, and `codex@0.170.0`,
   `codex@0.169.0`, `codex@0.167.1`, and `codex@0.165.0` remain selectable.
   All versions enable the V8-backed code-mode path.
 - **Scheme code:** uses a static offline Cargo input table per Codex release,
@@ -111,7 +111,8 @@ replaces workspace Git dependencies with fixed vendored inputs, regenerates
 `Cargo.lock` offline, and disables the generic pre-generated-file scan because
 the vendored tree contains upstream binary fixtures.
 
-- **Build and smoke check:** Codex 0.169.0 built successfully with
+- **Build and smoke check:** Codex 0.174.0 builds and `codex --version` reports
+  `codex-cli 0.174.0`. Codex 0.169.0 built successfully with
   `--max-silent-time=36000`; `codex --version` reports `codex-cli 0.169.0`.
   Codex 0.171.0 and 0.172.0 also build; `codex --version` reports their
   matching versions. Codex 0.167.1 also built previously, and its
@@ -123,12 +124,14 @@ the vendored tree contains upstream binary fixtures.
 
 - **Upstream:** [Codex ACP](https://github.com/agentclientprotocol/codex-acp),
   an Agent Client Protocol adapter for Codex.
-- **Packaged versions:** `codex-acp` defaults to 2.12.1; `codex-acp@2.8.0`,
+- **Packaged versions:** `codex-acp` defaults to 2.13.0; `codex-acp@2.13.0`,
+  `codex-acp@2.12.1`, `codex-acp@2.8.0`,
   `codex-acp@2.7.0`, and Guix's older `codex-acp@2.3.0` remain selectable.
 - **Scheme code:** packages the published npm JavaScript bundle and fixed Node
   dependencies, including `cross-spawn`, removes its bundled `@openai/codex`,
   and wraps the executable so `CODEX_PATH` selects this channel's `codex`
-  package. ACP 2.12.1 uses ACP SDK 2.9.1; ACP 2.8.0 retains SDK 2.8.0 and ACP
+  package. ACP 2.13.0 uses ACP SDK 2.12.0; ACP 2.12.1 keeps SDK 2.9.1;
+  ACP 2.8.0 retains SDK 2.8.0 and ACP
   2.7.0 retains its SDK 2.6.0 and
   Codex 0.170.0 dependency set.
 - **Selecting a version:** use `guix build -L . codex-acp@2.8.0`,
@@ -139,7 +142,8 @@ the vendored tree contains upstream binary fixtures.
   channel's Node package definitions; update the release tarball hash and any
   changed dependency graph. Build `codex-acp` and verify it resolves the
   channel's Codex executable.
-- **Build and smoke check:** ACP 2.12.1, 2.8.0, and 2.7.0 all build;
+- **Build and smoke check:** ACP 2.13.0 reports its version; ACP 2.12.1,
+  2.8.0, and 2.7.0 also build;
   `codex-acp --version` reports each matching version. The 2.3.0 package
   resolves through its version selector.
 
@@ -147,9 +151,9 @@ the vendored tree contains upstream binary fixtures.
 
 - **Upstream:** [Claude Code](https://github.com/anthropics/claude-code),
   Anthropic's terminal coding agent.
-- **Packaged versions:** `claude-code` defaults to 2.1.332 for x86-64
-  GNU/Linux; `claude-code@2.1.330` and `claude-code@2.1.327` preserve prior
-  releases.
+- **Packaged versions:** `claude-code` defaults to 2.1.337 for x86-64
+  GNU/Linux; versions 2.1.337, 2.1.332, 2.1.330, and 2.1.327 remain
+  selectable.
 - **Scheme code:** installs Anthropic's fixed native release binary directly;
   it does not run the network installer. The launcher sets
   `DISABLE_AUTOUPDATER=1`. Anthropic's CLI is proprietary and has no
@@ -159,16 +163,17 @@ the vendored tree contains upstream binary fixtures.
 - **Updating:** update the version and the matching Linux x64 checksum from
   Anthropic's release manifest together. Review the binary's interpreter and
   runtime library requirements; evaluate and build the package.
-- **Build and smoke check:** versions 2.1.332, 2.1.330, and 2.1.327 build and
+- **Build and smoke check:** version 2.1.337 reports its version; versions
+  2.1.332, 2.1.330, and 2.1.327 build and
   pass `claude --version`; 2.1.332 also passes `claude --help`.
 
 ### `(hollix packages claude-code-acp)` — `hollix/packages/claude-code-acp.scm`
 
 - **Upstream:** [Claude Agent ACP](https://github.com/agentclientprotocol/claude-agent-acp),
   an Agent Client Protocol adapter for Claude Code.
-- **Packaged versions:** `claude-code-acp` defaults to 0.113.0 for x86-64
-  GNU/Linux; versions 0.109.0 and 0.108.0 remain selectable with matching CLI
-  dependencies.
+- **Packaged versions:** `claude-code-acp` defaults to 0.115.0 for x86-64
+  GNU/Linux; versions 0.113.0, 0.109.0, and 0.108.0 remain selectable with
+  matching CLI dependencies.
 - **Scheme code:** installs the standalone ACP server from its fixed release
   archive and selects this channel's `claude-code` through
   `CLAUDE_CODE_EXECUTABLE`. The archive's bundled Claude CLI is not installed.
@@ -179,20 +184,24 @@ the vendored tree contains upstream binary fixtures.
 - **Updating:** update the release version and archive SHA-256 together. Check
   the standalone archive layout, its runtime libraries, and compatibility with
   the channel's Claude Code; evaluate and build both packages.
-- **Build and smoke check:** versions 0.113.0, 0.109.0, and 0.108.0 build and
+- **Build and smoke check:** version 0.115.0 reports its version; versions
+  0.113.0, 0.109.0, and 0.108.0 build and
   report their matching versions. No authenticated Claude session was started.
 
 ### `(hollix packages ement-e2ee)` — `hollix/packages/ement-e2ee.scm`
 
 - **Upstream:** [bhwdev/ement-e2ee](https://github.com/bhwdev/ement-e2ee), a
   local Matrix proxy that adds end-to-end encryption support to Ement.el.
-- **Packaged version:** snapshot `0.1.0-0.20261013.7075a0e`, pinned to upstream
-  commit `7075a0e9e1a18f088a6faf1cc280530df4c826ce`.
-- **Scheme code:** builds the Rust CLI with Rust 1.93 and the registry
-  dependencies in the matching `Cargo.lock`. Upstream's MIT license applies.
-- **Updating:** update the source commit, hash, version, and
-  `hollix/packages/ement-e2ee-Cargo.lock` together. Recheck the Rust minimum,
+- **Packaged versions:** `ement-e2ee` defaults to 0.20.0; the previous
+  snapshot `ement-e2ee@0.1.0-0.20261013.7075a0e` remains selectable.
+- **Scheme code:** builds the Rust CLI with Rust 1.98.1 and the registry
+  dependencies in the matching `Cargo.lock`. Upstream's GPL-3.0-or-later
+  license applies.
+- **Updating:** update the source tag, hash, version, and matching
+  `Cargo.lock` together. Recheck the Rust minimum,
   Cargo sources, executable, and service interface.
+- **Build and smoke check:** version 0.20.0 builds and `ement-e2ee --help`
+  succeeds. The previous snapshot uses its own lockfile and remains buildable.
 
 ### `(hollix services ement-e2ee)` — `hollix/services/ement-e2ee.scm`
 
@@ -224,20 +233,22 @@ Example service entry in a Guix Home configuration:
 - **Upstreams:** [gog](https://github.com/openclaw/gogcli), a Google Workspace
   CLI; and [gdrivemd](https://github.com/zonca/gdrivemd), scripts for syncing
   Google Docs and Markdown.
-- **Packaged versions:** `gog` defaults to 0.48.1; `gog@0.48.0` and
-  `gog@0.47.1` remain available. `gdrivemd` is from commit `c30910a` and
+- **Packaged versions:** `gog` defaults to 0.48.2; `gog@0.48.1`,
+  `gog@0.48.0`, and `gog@0.47.1` remain available. `gdrivemd` is from commit
+  `c30910a` and
   follows the default Gog.
-- **Scheme code:** retains the 0.47.1 Go dependency set and builds 0.48.0 and
-  0.48.1 from pinned sources with fixed vendor snapshots generated from each
-  release's module graph. Both use Guix's Go 1.27 toolchain, and Go dependencies
-  remain build-only. The module also builds the `gdrivemd` scripts and wraps
+- **Scheme code:** retains the 0.47.1 Go dependency set and builds 0.48.0,
+  0.48.1, and 0.48.2 from pinned sources with fixed vendor snapshots generated
+  from each release's module graph. Gog 0.48.2 uses Go 1.27.4; earlier tagged
+  versions keep their Go 1.27 toolchain. Go dependencies remain build-only.
+  The module also builds the `gdrivemd` scripts and wraps
   them to invoke the default packaged `gog` binary. OAuth credentials and tokens
   are user data and are not included.
 - **Selecting a version:** use `guix build -L . gog@0.48.0` or
   `guix build -L . gog@0.47.1` for retained packages, or
   `guix build -L . gog` for the default.
-- **Build and smoke check:** Gog 0.48.1 builds; `gog --version` reports
-  `v0.48.1`. The 0.48.0 and 0.47.1 bindings resolve.
+- **Build and smoke check:** Gog 0.48.2 builds and `gog --version` reports
+  `v0.48.2`; the retained 0.48.1, 0.48.0, and 0.47.1 versions build.
 - **Updating:** bump the pinned source revision and hash, reconcile `go.mod`
   dependencies and embedded assets, and keep the Go toolchain local to the
   declared version. Update and test `gdrivemd` separately. Its source currently
@@ -275,7 +286,9 @@ push_to_gdoc local-file.md DOCUMENT_ID replace  # or append
   [rotary-embedding-torch](https://github.com/lucidrains/rotary-embedding-torch).
 - **Packaged versions:** `python-muscriptor` defaults to 0.4.0, with
   `python-muscriptor@0.3.0` retained; `python-beat-this` 1.1.0;
-  `python-rotary-embedding-torch` 0.9.1. Both MuScriptor versions use the
+  `python-rotary-embedding-torch` defaults to 0.9.2, with
+  `python-rotary-embedding-torch@0.9.1` retained.
+  Both MuScriptor versions use the
   local `python-soundfile` 0.14.0 variant. Hollix's torchaudio variant also
   uses 0.14.0. Install the `muscriptor` CLI package in shared profiles; it
   keeps Python dependencies out of the profile union, avoiding collisions with
@@ -297,7 +310,8 @@ push_to_gdoc local-file.md DOCUMENT_ID replace  # or append
 
 - **Upstream:** [Ollama](https://github.com/ollama/ollama), for running large
   language models locally.
-- **Packaged versions:** `ollama` defaults to 0.40.19; `ollama@0.40.17`,
+- **Packaged versions:** `ollama` defaults to 0.40.21; `ollama@0.40.21`,
+  `ollama@0.40.19`, `ollama@0.40.17`,
   `ollama@0.40.16`, and `ollama@0.40.14` remain available.
 - **Scheme code:** repacks the official x86-64 Linux release archive, patches
   dynamic executables for Guix's loader, and provides a launcher for the
@@ -311,9 +325,9 @@ push_to_gdoc local-file.md DOCUMENT_ID replace  # or append
   `guix build -L . ollama@0.40.16` or
   `guix build -L . ollama@0.40.14` for retained definitions, or
   `guix build -L . ollama` for the default.
-- **Build and smoke check:** versions 0.40.19, 0.40.17, 0.40.16, and 0.40.14
-  build from the upstream x86-64 archives. `ollama --version` reports each
-  matching version and notes when no local server is running.
+- **Build and smoke check:** versions 0.40.21, 0.40.19, 0.40.17, 0.40.16,
+  and 0.40.14 build from the upstream x86-64 archives. `ollama --version`
+  reports each matching version and notes when no local server is running.
 
 ### `(hollix packages ollama-shell)` — `hollix/packages/ollama-shell.scm`
 
@@ -333,7 +347,7 @@ push_to_gdoc local-file.md DOCUMENT_ID replace  # or append
 
 - **Upstream:** uses the channel's `ollama` package and its bundled Vulkan
   backend.
-- **Packaged version:** follows the default `ollama` package, currently 0.40.19.
+- **Packaged version:** follows the default `ollama` package, currently 0.40.21.
 - **Scheme code:** wraps Ollama with Vulkan enabled by default and adds Guix's
   `vulkan-loader` and Mesa runtime. Mesa provides the Intel ANV Vulkan ICD for
   Iris Xe. The Vulkan SDK headers and tools are available from Guix but are not
@@ -396,17 +410,17 @@ push_to_gdoc local-file.md DOCUMENT_ID replace  # or append
 
 - **Upstream:** [Tailscale](https://github.com/tailscale/tailscale), a mesh
   VPN client and daemon.
-- **Packaged versions:** `tailscale` and `tailscaled` default to 1.104.7;
-  version 1.104.5 remains available for both packages.
+- **Packaged versions:** `tailscale` and `tailscaled` default to 1.106.4;
+  versions 1.104.7 and 1.104.5 remain available for both packages.
 - **Scheme code:** builds the CLI and daemon from one fixed, vendored Go source
-  snapshot; their commands are separate packages. Version 1.104.7 requires
+  snapshot; their commands are separate packages. Version 1.106.4 requires
   Go 1.27.4, supplied by a local variant of Guix's Go package.
 - **Updating:** update the release revision, source hash, vendored-tree hash,
   Go module dependencies, and toolchain requirement together. Rebuild both
   packages and check the daemon's runtime behavior.
-- **Selecting a version:** use `guix build -L . tailscale@1.104.5` or
-  `guix build -L . tailscaled@1.104.5` for the retained definitions. The
-  unqualified package names select 1.104.7.
+- **Selecting a version:** use `guix build -L . tailscale@1.104.7` or
+  `guix build -L . tailscaled@1.104.7` for the retained definitions. The
+  unqualified package names select 1.106.4.
 
 ### `(hollix packages taskjuggler)` — `hollix/packages/taskjuggler.scm`
 
@@ -425,7 +439,7 @@ push_to_gdoc local-file.md DOCUMENT_ID replace  # or append
 - **Upstream:** [Tailscale](https://github.com/tailscale/tailscale); this is a
   service definition, not a separately versioned upstream application.
 - **Version:** follows the channel's default `tailscaled` package, currently
-  1.104.7.
+  1.106.4.
 - **Scheme code:** defines `tailscale-service-type`, which starts the packaged
   daemon under Shepherd and configures its state directory, extra arguments,
   and optional log file.

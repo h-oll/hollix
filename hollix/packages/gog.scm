@@ -9,6 +9,7 @@
   #:use-module (guix gexp)
   #:use-module (guix packages)
   #:use-module (guix records)
+  #:use-module (guix utils)
   #:use-module (gnu packages bash)
   #:use-module (gnu packages base)
   #:use-module (gnu packages compression)
@@ -148,6 +149,24 @@
     (description "This package provides the Google Cloud Pub/Sub client library for Go.")
     (license license:asl2.0)))
 
+;; Gog 0.48.2 pins Go 1.27.4 in go.mod.  Build and vendor with that exact
+;; compiler instead of allowing Go to fetch a toolchain during the build.
+(define gog-go-package
+  (package
+    (inherit go-1.27)
+    (version "1.27.4")
+    (source
+     (origin
+       (method url-fetch)
+       (uri "https://go.dev/dl/go1.27.4.src.tar.gz")
+       (sha256
+        (base32 "16b0k96na5xaj4l7fwlnfzlj1aj67lb8gnw7fqbh237c39bvikvk"))))
+    (arguments
+     (substitute-keyword-arguments (package-arguments go-1.27)
+       ((#:phases phases #~%standard-phases)
+        #~(modify-phases #$phases
+            (delete 'check)))))))
+
 ;; The Git checkout used by Guix omits the JSON files required by this
 ;; module's go:embed directive.  The canonical module archive includes them.
 (define-public go-github-com-santhosh-tekuri-jsonschema-v6-complete
@@ -274,6 +293,13 @@
   (commit gog-git-reference-commit)
   (sha gog-git-reference-sha256))
 
+(define-record-type* <gog-url-reference>
+  gog-url-reference
+  make-gog-url-reference
+  gog-url-reference?
+  (url gog-url-reference-url)
+  (sha gog-url-reference-sha256))
+
 (define* (go-fetch-vendored uri hash-algorithm hash-value name #:key system)
   (let ((src
          (match uri
@@ -283,17 +309,31 @@
               (uri (git-reference
                     (url url)
                     (commit commit)))
+              (sha256 sha)))
+           (($ <gog-url-reference> url sha)
+            (origin
+              (method url-fetch)
+              (uri url)
               (sha256 sha))))))
     (gexp->derivation
      (string-append (or name "gog-source") "-vendored.tar.gz")
-     (with-imported-modules '((guix build utils))
+     (with-imported-modules '((guix build utils) (ice-9 ftw))
        #~(begin
-           (use-modules (guix build utils))
-           (let ((inputs (list #+go-1.27 #+tar #+gzip #+bzip2 #+nss-certs)))
+           (use-modules (guix build utils) (ice-9 ftw))
+           (let ((inputs (list #+gog-go-package #+tar #+gzip #+bzip2 #+nss-certs)))
              (set-path-environment-variable "PATH" '("/bin") inputs))
            (mkdir "source")
            (chdir "source")
-           (copy-recursively #$src "." #:keep-mtime? #t)
+           (if (file-is-directory? #$src)
+               (copy-recursively #$src "." #:keep-mtime? #t)
+               (begin
+                 (invoke "tar" "xzf" #$src)
+                 (let ((root (car (scandir "." (lambda (name)
+                                                (not (member name '("." ".."))))))))
+                   (copy-recursively root "unpacked" #:keep-mtime? #t)
+                   (delete-file-recursively root)
+                   (copy-recursively "unpacked" "." #:keep-mtime? #t)
+                   (delete-file-recursively "unpacked"))))
            (for-each (lambda (file)
                        (false-if-exception (make-file-writable file)))
                      (find-files "."))
@@ -427,17 +467,15 @@ of this package.")
 (define-public gog
   (package
     (name "gog")
-    (version "0.48.1")
+    (version "0.48.2")
     (source
      (origin
        (method go-fetch-vendored)
-       (uri (gog-git-reference
-             (url "https://github.com/openclaw/gogcli")
-             (commit "44364d310173f8fc5aced529ba8633231d533919")
-             (sha
-              (base32 "1psx9b231cdrc7lkv5m0kx5gdbmbxchk6gw4lhsn08nk2839gk4f"))))
+       (uri (gog-url-reference
+             (url "https://github.com/openclaw/gogcli/archive/refs/tags/v0.48.2.tar.gz")
+             (sha (base32 "1dw57n2ya80jr6zykgf722knw5bhi1dn9s6sdi9q3mf523cc5vzx"))))
        (sha256
-        (base32 "14vanv53h42bl4nbqrfviizsi0z14nja03dvklsnwisp60wvvjyw"))))
+        (base32 "1mrqgfkd08r3mksi6sckz44203zccvqdwnfvx6y3qxq7s62c6il8"))))
     (build-system gnu-build-system)
     (arguments
      (list
@@ -472,7 +510,7 @@ of this package.")
               (install-file "../gog-source/gog"
                             (string-append (assoc-ref outputs "out")
                                            "/bin")))))))
-    (native-inputs (list go-1.27))
+    (native-inputs (list gog-go-package))
     (home-page "https://github.com/openclaw/gogcli")
     (synopsis "Google Workspace command-line client")
     (description
@@ -481,7 +519,19 @@ and Docs.  OAuth credentials and tokens remain in user state and are not part
 of this package.")
     (license license:expat)))
 
-(define-public gog-0.48.1 gog)
+(define-public gog-0.48.1
+  (package
+    (inherit gog)
+    (version "0.48.1")
+    (source
+     (origin
+       (method go-fetch-vendored)
+       (uri (gog-git-reference
+             (url "https://github.com/openclaw/gogcli")
+             (commit "44364d310173f8fc5aced529ba8633231d533919")
+             (sha (base32 "1psx9b231cdrc7lkv5m0kx5gdbmbxchk6gw4lhsn08nk2839gk4f"))))
+       (sha256 (base32 "14vanv53h42bl4nbqrfviizsi0z14nja03dvklsnwisp60wvvjyw"))))
+    (native-inputs (list go-1.27))))
 
 (define-public gog-0.48.0
   (package

@@ -13,6 +13,8 @@
   #:use-module (gnu packages python-web)
   #:use-module (gnu packages python-xyz)
   #:export (python-rotary-embedding-torch
+            python-rotary-embedding-torch-0.9.1
+            python-rotary-embedding-torch-0.9.2
             python-beat-this
             python-muscriptor-0.3.0
             python-muscriptor
@@ -20,16 +22,16 @@
 
 ;; MuScriptor uses Beat This! for tempo and downbeat tracking.  Beat This! and
 ;; its rotary-embedding dependency are kept here because they are not in Guix.
-(define-public python-rotary-embedding-torch
+(define (make-python-rotary-embedding-torch version hash)
   (package
     (name "python-rotary-embedding-torch")
-    (version "0.9.1")
+    (version version)
     (source
      (origin
        (method url-fetch)
        (uri (pypi-uri "rotary_embedding_torch" version))
        (sha256
-        (base32 "0sdzm1zavdsa907rirrmmzc3s81aandbhvc7gva1gahakk6kjg7l"))))
+        (base32 hash))))
     (build-system pyproject-build-system)
     (arguments (list #:tests? #f))
     (propagated-inputs
@@ -41,6 +43,19 @@
     (description
      "This package provides rotary positional embeddings for PyTorch models.")
     (license license:expat)))
+
+(define-public python-rotary-embedding-torch
+  (make-python-rotary-embedding-torch
+   "0.9.2"
+   "06s3hg8k9pnhg3s5byp3r5vyz0ricq15k7jglb7v6pxgk7lcidsy"))
+
+(define-public python-rotary-embedding-torch-0.9.2
+  python-rotary-embedding-torch)
+
+(define-public python-rotary-embedding-torch-0.9.1
+  (make-python-rotary-embedding-torch
+   "0.9.1"
+   "0sdzm1zavdsa907rirrmmzc3s81aandbhvc7gva1gahakk6kjg7l"))
 
 ;; MuScriptor 0.4.0 requires soundfile >=0.14.0.  Guix's torchaudio pins
 ;; soundfile 0.13.1, so use a private variant to keep MuScriptor's Python

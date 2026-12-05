@@ -12,14 +12,14 @@
   #:use-module (gnu packages golang)
   #:use-module (gnu packages nss)
   #:use-module (ice-9 match)
-  #:export (tailscale tailscale-1.104.5
-            tailscaled tailscaled-1.104.5))
+  #:export (tailscale tailscale-1.104.5 tailscale-1.104.7
+            tailscaled tailscaled-1.104.5 tailscaled-1.104.7))
 
 ;; Keep frequently changed packaging values near the top of the file.
 ;; In Guix, version bumps often mean updating the version string and one or
 ;; more fixed-output hashes, so centralizing them makes maintenance easier.
 (define go-package
-  ;; Tailscale 1.104.7 requires Go 1.27.4; the current Guix binding is 1.27.3.
+  ;; Current Tailscale requires Go 1.27.4; Guix's Go 1.27 binding is older.
   ;; Reuse Guix's Go build recipe with the official 1.27.4 source release.
   (package
     (inherit go-1.27)
@@ -49,6 +49,12 @@
   "13qzagqbr42cnpy6m66bg1r45jd7gifi1srm96xka9vi6ygbvacr")
 (define tailscale-1.104.7-commit
   "cbc74fe48ef1b1649f69a4d9a602319427e25102")
+(define tailscale-1.106.4-go-git-ref-hash
+  "1wcw2pr24ilhk09909h55qww8fmx6iw0hirxjcdz0lrywcsvs21j")
+(define tailscale-1.106.4-go-fetch-vendor-hash
+  "0547wzw03fagmnz9cfma5nbffil8cbflk2w2bgn596fsjq1xx91p")
+(define tailscale-1.106.4-commit
+  "495fc46e0376ace00c2c941cafd9d43a7be01e73")
 
 ;; This record is similar to Guix's built-in git-reference, but it also carries
 ;; the fixed-output hash of the fetched checkout because the custom fetcher
@@ -196,7 +202,7 @@
     tailscale-1.104.5-go-git-ref-hash
     tailscale-1.104.5-go-fetch-vendor-hash)))
 
-(define-public tailscale
+(define-public tailscale-1.104.7
   (make-tailscale
    "1.104.7"
    tailscale-1.104.7-commit
@@ -204,6 +210,15 @@
     "1.104.7"
     tailscale-1.104.7-go-git-ref-hash
     tailscale-1.104.7-go-fetch-vendor-hash)))
+
+(define-public tailscale
+  (make-tailscale
+   "1.106.4"
+   tailscale-1.106.4-commit
+   (make-tailscale-source
+    "1.106.4"
+    tailscale-1.106.4-go-git-ref-hash
+    tailscale-1.106.4-go-fetch-vendor-hash)))
 
 ;; `tailscaled` is almost the same source package as the CLI client, but it
 ;; builds a different Go command and installs a different binary.
@@ -221,6 +236,9 @@
 
 (define-public tailscaled-1.104.5
   (make-tailscaled tailscale-1.104.5))
+
+(define-public tailscaled-1.104.7
+  (make-tailscaled tailscale-1.104.7))
 
 (define-public tailscaled
   (make-tailscaled tailscale))
