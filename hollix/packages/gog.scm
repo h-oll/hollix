@@ -21,7 +21,7 @@
   #:use-module (gnu packages golang-xyz)
   #:use-module (gnu packages nss)
   #:use-module (ice-9 match)
-  #:export (gog gog-0.47.1 gog-0.48.0 gog-0.48.1 gdrivemd))
+  #:export (gog gog-0.47.1 gog-0.48.0 gog-0.48.1 gog-0.48.2 gdrivemd))
 
 ;; Gog's Google API v0.308.0 and Cloud Auth dependency require GAX telemetry
 ;; helpers newer than Guix's packaged v2.19.0.
@@ -149,7 +149,7 @@
     (description "This package provides the Google Cloud Pub/Sub client library for Go.")
     (license license:asl2.0)))
 
-;; Gog 0.48.2 pins Go 1.27.4 in go.mod.  Build and vendor with that exact
+;; Gog 0.48.3 pins Go 1.27.4 in go.mod.  Build and vendor with that exact
 ;; compiler instead of allowing Go to fetch a toolchain during the build.
 (define gog-go-package
   (package
@@ -467,15 +467,15 @@ of this package.")
 (define-public gog
   (package
     (name "gog")
-    (version "0.48.2")
+    (version "0.48.3")
     (source
      (origin
        (method go-fetch-vendored)
        (uri (gog-url-reference
-             (url "https://github.com/openclaw/gogcli/archive/refs/tags/v0.48.2.tar.gz")
-             (sha (base32 "1dw57n2ya80jr6zykgf722knw5bhi1dn9s6sdi9q3mf523cc5vzx"))))
+             (url "https://github.com/openclaw/gogcli/archive/refs/tags/v0.48.3.tar.gz")
+             (sha (base32 "0rzfidc94shxxhh1zqvc2gc3g41q44f59igsifx9lbfm765sb4hx"))))
        (sha256
-        (base32 "1mrqgfkd08r3mksi6sckz44203zccvqdwnfvx6y3qxq7s62c6il8"))))
+        (base32 "1683llk9a1i9sx0588n6zyz08c2qwk1kr3q81wzqk4yi3qj2lnrx"))))
     (build-system gnu-build-system)
     (arguments
      (list
@@ -518,6 +518,20 @@ of this package.")
 and Docs.  OAuth credentials and tokens remain in user state and are not part
 of this package.")
     (license license:expat)))
+
+;; Retain the previous default release for explicit selection.
+(define-public gog-0.48.2
+  (package
+    (inherit gog)
+    (version "0.48.2")
+    (source
+     (origin
+       (method go-fetch-vendored)
+       (uri (gog-url-reference
+             (url "https://github.com/openclaw/gogcli/archive/refs/tags/v0.48.2.tar.gz")
+             (sha (base32 "1dw57n2ya80jr6zykgf722knw5bhi1dn9s6sdi9q3mf523cc5vzx"))))
+       (sha256
+        (base32 "1mrqgfkd08r3mksi6sckz44203zccvqdwnfvx6y3qxq7s62c6il8"))))))
 
 (define-public gog-0.48.1
   (package

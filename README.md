@@ -80,7 +80,7 @@ select.
 
 - **Upstream:** [OpenAI Codex](https://github.com/openai/codex), a coding agent
   with terminal and editor workflows.
-- **Packaged versions:** `codex` defaults to 0.174.0; `codex@0.174.0`,
+- **Packaged versions:** `codex` defaults to 0.175.0; `codex@0.174.0`,
   `codex@0.172.0`, `codex@0.171.0`, and `codex@0.170.0`,
   `codex@0.169.0`, `codex@0.167.1`, and `codex@0.165.0` remain selectable.
   All versions enable the V8-backed code-mode path.
@@ -111,8 +111,9 @@ replaces workspace Git dependencies with fixed vendored inputs, regenerates
 `Cargo.lock` offline, and disables the generic pre-generated-file scan because
 the vendored tree contains upstream binary fixtures.
 
-- **Build and smoke check:** Codex 0.174.0 builds and `codex --version` reports
-  `codex-cli 0.174.0`. Codex 0.169.0 built successfully with
+- **Build and smoke check:** Codex 0.175.0 builds and `codex --version` reports
+  `codex-cli 0.175.0`; 0.174.0 also builds and reports its matching version.
+  Codex 0.169.0 built successfully with
   `--max-silent-time=36000`; `codex --version` reports `codex-cli 0.169.0`.
   Codex 0.171.0 and 0.172.0 also build; `codex --version` reports their
   matching versions. Codex 0.167.1 also built previously, and its
@@ -151,9 +152,9 @@ the vendored tree contains upstream binary fixtures.
 
 - **Upstream:** [Claude Code](https://github.com/anthropics/claude-code),
   Anthropic's terminal coding agent.
-- **Packaged versions:** `claude-code` defaults to 2.1.337 for x86-64
-  GNU/Linux; versions 2.1.337, 2.1.332, 2.1.330, and 2.1.327 remain
-  selectable.
+- **Packaged versions:** `claude-code` defaults to 2.1.346 for x86-64
+  GNU/Linux; versions 2.1.346, 2.1.337, 2.1.332, 2.1.330, and 2.1.327
+  remain selectable.
 - **Scheme code:** installs Anthropic's fixed native release binary directly;
   it does not run the network installer. The launcher sets
   `DISABLE_AUTOUPDATER=1`. Anthropic's CLI is proprietary and has no
@@ -163,7 +164,8 @@ the vendored tree contains upstream binary fixtures.
 - **Updating:** update the version and the matching Linux x64 checksum from
   Anthropic's release manifest together. Review the binary's interpreter and
   runtime library requirements; evaluate and build the package.
-- **Build and smoke check:** version 2.1.337 reports its version; versions
+- **Build and smoke check:** version 2.1.346 builds and `claude --version`
+  reports its version; 2.1.337 does too. Versions
   2.1.332, 2.1.330, and 2.1.327 build and
   pass `claude --version`; 2.1.332 also passes `claude --help`.
 
@@ -233,22 +235,23 @@ Example service entry in a Guix Home configuration:
 - **Upstreams:** [gog](https://github.com/openclaw/gogcli), a Google Workspace
   CLI; and [gdrivemd](https://github.com/zonca/gdrivemd), scripts for syncing
   Google Docs and Markdown.
-- **Packaged versions:** `gog` defaults to 0.48.2; `gog@0.48.1`,
-  `gog@0.48.0`, and `gog@0.47.1` remain available. `gdrivemd` is from commit
-  `c30910a` and
-  follows the default Gog.
+- **Packaged versions:** `gog` defaults to 0.48.3; `gog@0.48.2`,
+  `gog@0.48.1`, `gog@0.48.0`, and `gog@0.47.1` remain available. `gdrivemd`
+  is from commit `c30910a` and follows the default Gog.
 - **Scheme code:** retains the 0.47.1 Go dependency set and builds 0.48.0,
-  0.48.1, and 0.48.2 from pinned sources with fixed vendor snapshots generated
-  from each release's module graph. Gog 0.48.2 uses Go 1.27.4; earlier tagged
-  versions keep their Go 1.27 toolchain. Go dependencies remain build-only.
+  0.48.1, 0.48.2, and 0.48.3 from pinned sources with fixed vendor snapshots
+  generated from each release's module graph. Gog 0.48.2 and 0.48.3 use Go
+  1.27.4; earlier tagged versions keep their Go 1.27 toolchain. Go dependencies
+  remain build-only.
   The module also builds the `gdrivemd` scripts and wraps
   them to invoke the default packaged `gog` binary. OAuth credentials and tokens
   are user data and are not included.
 - **Selecting a version:** use `guix build -L . gog@0.48.0` or
   `guix build -L . gog@0.47.1` for retained packages, or
   `guix build -L . gog` for the default.
-- **Build and smoke check:** Gog 0.48.2 builds and `gog --version` reports
-  `v0.48.2`; the retained 0.48.1, 0.48.0, and 0.47.1 versions build.
+- **Build and smoke check:** Gog 0.48.3 builds and `gog --version` reports
+  `v0.48.3`; 0.48.2 reports `v0.48.2`. The retained 0.48.1, 0.48.0, and
+  0.47.1 versions build.
 - **Updating:** bump the pinned source revision and hash, reconcile `go.mod`
   dependencies and embedded assets, and keep the Go toolchain local to the
   declared version. Update and test `gdrivemd` separately. Its source currently
@@ -360,6 +363,22 @@ push_to_gdoc local-file.md DOCUMENT_ID replace  # or append
 - **Updating:** keep the base Ollama version and Vulkan backend compatible.
   Check Mesa's Intel ICD manifest path and loader environment variables, build
   the package, and verify Vulkan device discovery on the target hardware.
+
+### `(hollix packages opencode)` — `hollix/packages/opencode.scm`
+
+- **Upstream:** [OpenCode](https://github.com/anomalyco/opencode), an AI coding
+  agent for the terminal.
+- **Packaged version:** 2.5.1 for x86-64 GNU/Linux.
+- **Scheme code:** installs the upstream MIT-licensed release binary. The
+  wrapper points the ELF interpreter and shared-library lookup at Guix's
+  glibc. It changes only the interpreter because the Bun executable embeds a
+  payload after its ELF data.
+- **Updating:** update the release version and the matching Linux x64 archive
+  checksum from upstream's `SHA256SUMS`; confirm the archive still contains
+  `opencode` and that the binary's runtime libraries remain covered.
+- **Build check:** the v2.5.1 package builds. The version smoke check could not
+  run in this read-only home sandbox because OpenCode creates its log directory
+  under `~/.local/share/opencode` during startup.
 
 ### `(hollix packages pass-secret-service)` — `hollix/packages/pass-secret-service.scm`
 
