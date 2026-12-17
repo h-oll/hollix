@@ -7,11 +7,11 @@
   #:use-module (guix packages)
   #:use-module (gnu packages node-xyz)
   #:use-module ((hollix packages codex)
-                #:select (codex codex-0.171.0 codex-0.172.0))
+                #:select (codex codex-0.171.0 codex-0.172.0 codex-0.175.0))
   #:use-module ((hollix packages codex-acp-version-270)
                 #:prefix old:)
   #:export (codex-acp codex-acp-2.7.0 codex-acp-2.8.0 codex-acp-2.12.1
-            codex-acp-2.13.0))
+            codex-acp-2.13.0 codex-acp-2.16.1))
 
 (define-public codex-acp-2.7.0 old:codex-acp-2.7.0)
 
@@ -90,6 +90,14 @@
     (source
      (npm-binary-source "agentclientprotocol" "sdk" version
                         "03phl3vnk2nwslx87l1w453hnlq59qrlnm6mya5na4c21mp6y5i6"))))
+
+(define node-agentclientprotocol-sdk-2.15.0
+  (package
+    (inherit node-agentclientprotocol-sdk)
+    (version "2.15.0")
+    (source
+     (npm-binary-source "agentclientprotocol" "sdk" version
+                        "1amcdfnr4cca96csi8jn9gchw0l9gk81gzlb9d8yixv7aq3c69ki"))))
 
 (define node-agentclientprotocol-sdk-2.9.1
   (package
@@ -524,12 +532,19 @@ Codex events back into ACP clients.")
 
 (define-public codex-acp
   (make-codex-acp
+   "2.16.1"
+   "10gby23yws3nkshmcvv523050s05ibiqdhq56qxcbfki30mwppj7"
+   node-agentclientprotocol-sdk-2.15.0
+   codex))
+
+(define-public codex-acp-2.16.1 codex-acp)
+
+(define-public codex-acp-2.13.0
+  (make-codex-acp
    "2.13.0"
    "163dmfnw2cfccmfbh2maihpg2c5gpm6iw4ma726qww29q24qv9z5"
    node-agentclientprotocol-sdk-2.12.0
-   codex))
-
-(define-public codex-acp-2.13.0 codex-acp)
+   codex-0.175.0))
 
 (define-public codex-acp-2.12.1
   (make-codex-acp

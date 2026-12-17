@@ -11,7 +11,7 @@
   #:use-module (gnu packages elf)
   #:use-module (gnu packages gcc)
   #:export (ollama ollama-0.40.14 ollama-0.40.16 ollama-0.40.17
-            ollama-0.40.19 ollama-0.40.21))
+            ollama-0.40.19 ollama-0.40.21 ollama-0.40.22))
 
 ;; Ollama's Linux release bundles the server and its CPU/GPU runners.  Keep
 ;; this package scoped to the official x86-64 GNU/Linux release archive.
@@ -107,10 +107,14 @@ directory.")
                "13bqix2gqrbf8ay8cvv9a2s5z9vavr1r02myl7kb52dwmjrazgw7"))
 
 (define-public ollama
+  (make-ollama "0.40.22"
+               "1hjbikkifm5ri31fhsyxd3qfd1xb8lgjgv6xyigssf2jzx1zyib1"))
+
+(define-public ollama-0.40.22 ollama)
+
+(define-public ollama-0.40.21
   (make-ollama "0.40.21"
                "0ysd0q12d5sxv8ligbdikzk36qsgq1yrx197qbaxffj36f78y4yd"))
-
-(define-public ollama-0.40.21 ollama)
 
 (define-public ollama-0.40.19
   (make-ollama "0.40.19"

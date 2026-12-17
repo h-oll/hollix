@@ -7,7 +7,8 @@
   #:use-module (gnu packages bash)
   #:use-module (gnu packages elf)
   #:export (claude-code claudecode claudecode-2.1.327 claudecode-2.1.330
-            claudecode-2.1.332 claudecode-2.1.337 claudecode-2.1.346))
+            claudecode-2.1.332 claudecode-2.1.337 claudecode-2.1.346
+            claudecode-2.1.349))
 
 ;; Anthropic's installer downloads a native executable and installs an
 ;; auto-updater.  Use the versioned release binary directly and force the
@@ -68,10 +69,15 @@ Anthropic's installer, and disables the automatic updater in its launcher.")
 
 (define-public claudecode
   (make-claudecode
+   "2.1.349"
+   "1i3hqjl857z4jbbgmm5ymfmh02sx8ylp026zs749r9ijwailn2l6"))
+
+(define-public claudecode-2.1.349 claudecode)
+
+(define-public claudecode-2.1.346
+  (make-claudecode
    "2.1.346"
    "01hd48623dj3f6ki0868ka858n1j2pm493dvhma1lxbk3gnznvdp"))
-
-(define-public claudecode-2.1.346 claudecode)
 
 (define-public claudecode-2.1.337
   (make-claudecode

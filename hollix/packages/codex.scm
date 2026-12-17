@@ -10,7 +10,7 @@
   #:use-module ((hollix packages codex-source-169)
                 #:select (codex-0.169.0))
   #:export (codex codex-0.170.0 codex-0.171.0 codex-0.172.0 codex-0.174.0
-            codex-0.175.0)
+            codex-0.175.0 codex-0.178.0)
   #:re-export (codex-0.169.0))
 
 ;; Use OpenAI's pinned Linux package archive.  It includes the CLI, code-mode
@@ -66,10 +66,15 @@ and sandbox resources beside the CLI.")
 
 (define-public codex
   (codex-release-package
+   "0.178.0"
+   "0kd8fy9s60mp93qjfj0w612mvdcas9sz8wyj4a9nqj5s33b2cdj9"))
+
+(define-public codex-0.178.0 codex)
+
+(define-public codex-0.175.0
+  (codex-release-package
    "0.175.0"
    "1092cx433gsninp57v4in743h2x39vfwd3w205q33j16kjvl3vmr"))
-
-(define-public codex-0.175.0 codex)
 
 (define-public codex-0.174.0
   (codex-release-package

@@ -80,27 +80,20 @@ select.
 
 - **Upstream:** [OpenAI Codex](https://github.com/openai/codex), a coding agent
   with terminal and editor workflows.
-- **Packaged versions:** `codex` defaults to 0.175.0; `codex@0.174.0`,
+- **Packaged versions:** `codex` defaults to 0.178.0; `codex@0.175.0`,
+  `codex@0.174.0`,
   `codex@0.172.0`, `codex@0.171.0`, and `codex@0.170.0`,
   `codex@0.169.0`, `codex@0.167.1`, and `codex@0.165.0` remain selectable.
   All versions enable the V8-backed code-mode path.
-- **Scheme code:** uses a static offline Cargo input table per Codex release,
-  Rust 1.95, pinned local workspace sources, and the V8-backed code-mode path
-  by default. Earlier source archives and crate tables remain in versioned
-  modules.
+- **Scheme code:** installs the pinned upstream x86-64 Linux release bundle,
+  including the CLI, code-mode host, ripgrep, and sandbox resources.
 - **Selecting a version:** use `guix build -L . codex@0.171.0`,
   `guix build -L . codex@0.170.0`,
   `guix build -L . codex@0.169.0`, `guix build -L . codex@0.167.1`, or
   `guix build -L . codex@0.165.0` for retained releases, or `guix build -L .
   codex` for the default.
-- **Updating:** update the source version and hash, matching
-  `hollix/packages/codex-Cargo.lock` and its release snapshot
-  `hollix/packages/codex-0.169.0-Cargo.lock`, and generated table in
-  `hollix/packages/codex-cargo-inputs-169.scm` together. Review Git dependencies,
-  workspace/source adapters, executable names, and install paths; evaluate and
-  fully build both variants. Do not generate Cargo inputs dynamically while
-  Guix loads the package module: `guix pull` may evaluate it without a daemon
-  socket.
+- **Updating:** update the release version and archive hash together. Review
+  the archive layout, launcher paths, and supported system.
 
 Codex's static crate table requires several source adapters (including
 `nucleo`, `runfiles`, `h3`, and the `mxc-sdk` workspace crates). The `mxc`
@@ -111,8 +104,9 @@ replaces workspace Git dependencies with fixed vendored inputs, regenerates
 `Cargo.lock` offline, and disables the generic pre-generated-file scan because
 the vendored tree contains upstream binary fixtures.
 
-- **Build and smoke check:** Codex 0.175.0 builds and `codex --version` reports
-  `codex-cli 0.175.0`; 0.174.0 also builds and reports its matching version.
+- **Build and smoke check:** Codex 0.178.0 builds and `codex --version` reports
+  `codex-cli 0.178.0`; 0.175.0 and 0.174.0 also build and report their
+  matching versions.
   Codex 0.169.0 built successfully with
   `--max-silent-time=36000`; `codex --version` reports `codex-cli 0.169.0`.
   Codex 0.171.0 and 0.172.0 also build; `codex --version` reports their
@@ -125,13 +119,15 @@ the vendored tree contains upstream binary fixtures.
 
 - **Upstream:** [Codex ACP](https://github.com/agentclientprotocol/codex-acp),
   an Agent Client Protocol adapter for Codex.
-- **Packaged versions:** `codex-acp` defaults to 2.13.0; `codex-acp@2.13.0`,
+- **Packaged versions:** `codex-acp` defaults to 2.16.1; `codex-acp@2.16.1`,
+  `codex-acp@2.13.0`,
   `codex-acp@2.12.1`, `codex-acp@2.8.0`,
   `codex-acp@2.7.0`, and Guix's older `codex-acp@2.3.0` remain selectable.
 - **Scheme code:** packages the published npm JavaScript bundle and fixed Node
   dependencies, including `cross-spawn`, removes its bundled `@openai/codex`,
   and wraps the executable so `CODEX_PATH` selects this channel's `codex`
-  package. ACP 2.13.0 uses ACP SDK 2.12.0; ACP 2.12.1 keeps SDK 2.9.1;
+  package. ACP 2.16.1 uses ACP SDK 2.15.0 and Codex 0.178.0; ACP 2.13.0
+  uses SDK 2.12.0 and Codex 0.175.0; ACP 2.12.1 keeps SDK 2.9.1;
   ACP 2.8.0 retains SDK 2.8.0 and ACP
   2.7.0 retains its SDK 2.6.0 and
   Codex 0.170.0 dependency set.
@@ -143,7 +139,8 @@ the vendored tree contains upstream binary fixtures.
   channel's Node package definitions; update the release tarball hash and any
   changed dependency graph. Build `codex-acp` and verify it resolves the
   channel's Codex executable.
-- **Build and smoke check:** ACP 2.13.0 reports its version; ACP 2.12.1,
+- **Build and smoke check:** ACP 2.16.1 builds and `codex-acp --version`
+  reports its version; ACP 2.13.0 reports its version; ACP 2.12.1,
   2.8.0, and 2.7.0 also build;
   `codex-acp --version` reports each matching version. The 2.3.0 package
   resolves through its version selector.
@@ -152,8 +149,8 @@ the vendored tree contains upstream binary fixtures.
 
 - **Upstream:** [Claude Code](https://github.com/anthropics/claude-code),
   Anthropic's terminal coding agent.
-- **Packaged versions:** `claude-code` defaults to 2.1.346 for x86-64
-  GNU/Linux; versions 2.1.346, 2.1.337, 2.1.332, 2.1.330, and 2.1.327
+- **Packaged versions:** `claude-code` defaults to 2.1.349 for x86-64
+  GNU/Linux; versions 2.1.349, 2.1.346, 2.1.337, 2.1.332, 2.1.330, and 2.1.327
   remain selectable.
 - **Scheme code:** installs Anthropic's fixed native release binary directly;
   it does not run the network installer. The launcher sets
@@ -164,8 +161,8 @@ the vendored tree contains upstream binary fixtures.
 - **Updating:** update the version and the matching Linux x64 checksum from
   Anthropic's release manifest together. Review the binary's interpreter and
   runtime library requirements; evaluate and build the package.
-- **Build and smoke check:** version 2.1.346 builds and `claude --version`
-  reports its version; 2.1.337 does too. Versions
+- **Build and smoke check:** version 2.1.349 builds and `claude --version`
+  reports its version; 2.1.346 and 2.1.337 do too. Versions
   2.1.332, 2.1.330, and 2.1.327 build and
   pass `claude --version`; 2.1.332 also passes `claude --help`.
 
@@ -173,9 +170,9 @@ the vendored tree contains upstream binary fixtures.
 
 - **Upstream:** [Claude Agent ACP](https://github.com/agentclientprotocol/claude-agent-acp),
   an Agent Client Protocol adapter for Claude Code.
-- **Packaged versions:** `claude-code-acp` defaults to 0.115.0 for x86-64
-  GNU/Linux; versions 0.113.0, 0.109.0, and 0.108.0 remain selectable with
-  matching CLI dependencies.
+- **Packaged versions:** `claude-code-acp` defaults to 0.118.0 for x86-64
+  GNU/Linux; versions 0.115.0, 0.113.0, 0.109.0, and 0.108.0 remain
+  selectable with matching CLI dependencies.
 - **Scheme code:** installs the standalone ACP server from its fixed release
   archive and selects this channel's `claude-code` through
   `CLAUDE_CODE_EXECUTABLE`. The archive's bundled Claude CLI is not installed.
@@ -186,7 +183,8 @@ the vendored tree contains upstream binary fixtures.
 - **Updating:** update the release version and archive SHA-256 together. Check
   the standalone archive layout, its runtime libraries, and compatibility with
   the channel's Claude Code; evaluate and build both packages.
-- **Build and smoke check:** version 0.115.0 reports its version; versions
+- **Build and smoke check:** version 0.118.0 builds and
+  `claude-agent-acp --version` reports its version; version 0.115.0 and versions
   0.113.0, 0.109.0, and 0.108.0 build and
   report their matching versions. No authenticated Claude session was started.
 
@@ -313,7 +311,8 @@ push_to_gdoc local-file.md DOCUMENT_ID replace  # or append
 
 - **Upstream:** [Ollama](https://github.com/ollama/ollama), for running large
   language models locally.
-- **Packaged versions:** `ollama` defaults to 0.40.21; `ollama@0.40.21`,
+- **Packaged versions:** `ollama` defaults to 0.40.22; `ollama@0.40.22`,
+  `ollama@0.40.21`,
   `ollama@0.40.19`, `ollama@0.40.17`,
   `ollama@0.40.16`, and `ollama@0.40.14` remain available.
 - **Scheme code:** repacks the official x86-64 Linux release archive, patches
@@ -328,7 +327,7 @@ push_to_gdoc local-file.md DOCUMENT_ID replace  # or append
   `guix build -L . ollama@0.40.16` or
   `guix build -L . ollama@0.40.14` for retained definitions, or
   `guix build -L . ollama` for the default.
-- **Build and smoke check:** versions 0.40.21, 0.40.19, 0.40.17, 0.40.16,
+- **Build and smoke check:** versions 0.40.22, 0.40.21, 0.40.19, 0.40.17, 0.40.16,
   and 0.40.14 build from the upstream x86-64 archives. `ollama --version`
   reports each matching version and notes when no local server is running.
 
